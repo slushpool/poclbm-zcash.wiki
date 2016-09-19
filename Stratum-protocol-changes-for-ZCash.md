@@ -10,6 +10,7 @@ clear_jobs
 
 
 Stratum submit:
+
 1 worker_name - Same as in Bitcoin
 2 (string) job_id - Same as in Bitcoin
 3 ntime - Same as in Bitcoin
