@@ -17,3 +17,6 @@ merkle_branch, coinbase1, coinbase2
 3. ntime - Same as in Bitcoin
 4. nonce - Same as in Bitcoin
 5. soln - Equihash solution (hex-encoded data)
+
+
+Fields removed from Zcash Stratum: extranonce
