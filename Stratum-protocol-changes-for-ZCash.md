@@ -1,11 +1,12 @@
 **Stratum notification:**
 
-1. job_id
-2. prevhash
-3. version
-4. nbits
-5. ntime
-6. clear_jobs
+1. job_id - Same as in Bitcoin
+2. prevhash - Same as in Bitcoin
+3. version - Same as in Bitcoin
+4. merkle_root - hex-encoded merkle root pre-computed by server
+5. nbits - Same as in Bitcoin
+6. ntime - Same as in Bitcoin
+7. clear_jobs
 
 Fields removed from Zcash Stratum:
 merkle_branch, coinbase1, coinbase2
