@@ -1,12 +1,15 @@
-Stratum notification:
+**Stratum notification:**
+
+1. job_id
+2. prevhash
+3. version
+4. nbits
+5. ntime
+6. clear_jobs
+
+
 merkle_branch, coinbase1, coinbase2 - Missing in ZCash
 
-1 job_id
-prevhash = params[1]
-version
-nbits
-ntime
-clear_jobs
 
 
 Stratum submit:
