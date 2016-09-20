@@ -5,8 +5,11 @@
 {"id": 1, "result": ["NONCE_1", "SESSION_ID"], "error": null}\n
 ```
 NONCE_1 is first part of the block header nonce.
+
 The miner will pick NONCE_2 such that len(NONCE_2) = 64 - len(NONCE_1) (in hex)
+
 SESSION_ID in response may be NULL indicating that pool does not support session resuming.
+
 SESSION_ID in request indicates that miner want to start new session.
 
 **mining.authorize()**
