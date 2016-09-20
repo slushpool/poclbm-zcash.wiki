@@ -6,7 +6,7 @@
 ```
 NONCE_1 is first part of the block header nonce.
 
-The miner will pick NONCE_2 such that len(NONCE_2) = 64 - len(NONCE_1) (in hex)
+By protocol, Zcash's nonce is 32 bytes long. The miner will pick NONCE_2 such that len(NONCE_2) = 32 - len(NONCE_1). Please note that Stratum use hex encoding, so you have to convert NONCE_1 from hex to binary before.
 
 SESSION_ID in response may be NULL indicating that pool does not support session resuming.
 
