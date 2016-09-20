@@ -1,23 +1,48 @@
-**Stratum notification:**
+**mining.subscribe()**
 
-1. job_id - Same as in Bitcoin
-2. prevhash - Same as in Bitcoin
-3. version - Same as in Bitcoin
-4. merkle_root - hex-encoded merkle root pre-computed by server
-5. nbits - Same as in Bitcoin
-6. ntime - Same as in Bitcoin
-7. clear_jobs
+```
+{"id": 1, "method": "mining.subscribe", "params": ["MINER_USER_AGENT"]}\n
+{"id": 1, "result": ["NONCE_1"], "error": null}\n
+```
+NONCE_1 is first part of the block header nonce.
+The miner will pick NONCE_2 such that len(NONCE_2) = 64 - len(NONCE_1) (in hex)
 
-Fields removed from Zcash Stratum:
-merkle_branch, coinbase1, coinbase2
+**mining.authorize()**
 
-**Stratum submit:**
+```
+{"id": 2, "method": "mining.authorize", "params": ["WORKER_NAME", "WORKER_PASSWORD"]}\n
+{"id": 2, "result": true, "error": null}\n
+```
 
-1. worker_name - Same as in Bitcoin
-2. (string) job_id - Same as in Bitcoin
-3. ntime - Same as in Bitcoin
-4. nonce - Same as in Bitcoin
-5. soln - Equihash solution (hex-encoded data)
+**mining.suggest_target()**
 
+```{"id": 3, "method": "mining.suggest_target", "params": ["TARGET"]}\n```
 
-Fields removed from Zcash Stratum: extranonce
+**mining.set_target()**
+
+```{"id": null, "method": "mining.set_target", "params": ["TARGET"]}\n```
+
+**mining.notify()**
+
+```
+{"id": null, "method": "mining.notify", "params": ["JOB_ID", "VERSION", "PREVHASH", "MERKLEROOT", "RESERVED", "TIME", "BITS", CLEAN_JOBS]}\n
+```
+
+VERSION is used as a switch for the subsequent parameters. The currently-specified parameters following it are only valid for VERSION == 4.
+
+**mining.submit()**
+
+```
+{"id": 4, "method": "mining.submit", "params": ["WORKER_NAME", "JOB_ID", "TIME", "NONCE_2", "EQUIHASH_SOLUTION"]}\n
+{"id": 4, "result": true, "error": null}\n
+```
+
+NONCE_2 is the second part of the block header nonce.
+
+**client.reconnect()**
+
+```
+{"id": 0, "method": "client.reconnect", "params": ["HOST", PORT, WAIT_TIME]}\n
+```
+
+If client.reconnect is sent without parameters, the miner is to assume it's to reconnect to the same port and URL.
