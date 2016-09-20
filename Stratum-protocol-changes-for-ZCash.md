@@ -13,11 +13,6 @@ The miner will pick NONCE_2 such that len(NONCE_2) = 64 - len(NONCE_1) (in hex)
 {"id": 2, "method": "mining.authorize", "params": ["WORKER_NAME", "WORKER_PASSWORD"]}\n
 {"id": 2, "result": true, "error": null}\n
 ```
-
-**mining.suggest_target()**
-
-```{"id": 3, "method": "mining.suggest_target", "params": ["TARGET"]}\n```
-
 **mining.set_target()**
 
 ```{"id": null, "method": "mining.set_target", "params": ["TARGET"]}\n```
@@ -46,3 +41,7 @@ NONCE_2 is the second part of the block header nonce.
 ```
 
 If client.reconnect is sent without parameters, the miner is to assume it's to reconnect to the same port and URL.
+
+**mining.suggest_target()** (client-to-server, optional)
+
+```{"id": 3, "method": "mining.suggest_target", "params": ["TARGET"]}\n```
