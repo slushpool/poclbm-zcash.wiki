@@ -7,7 +7,7 @@
 
 MINER_USER_AGENT is free-form string specifying type of mining software and its version. Recommended syntax is "poclbm-zcash/1.0".
 
-HOST is full connection string used by miner. For example "stratum+tcp://zcash.slushpool.com:3333".
+HOST is full connection string used by miner. For example "stratum+tcp://zcash.slushpool.com:3337".
 
 SESSION_ID in request may be NULL indicating that miner wants to start new session.
 
