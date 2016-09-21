@@ -1,16 +1,21 @@
 **mining.subscribe()**
 
 ```
-{"id": 1, "method": "mining.subscribe", "params": ["MINER_USER_AGENT", "SESSION_ID"]}\n
+{"id": 1, "method": "mining.subscribe", "params": ["MINER_USER_AGENT", "HOST", "SESSION_ID"]}\n
 {"id": 1, "result": ["NONCE_1", "SESSION_ID"], "error": null}\n
 ```
-NONCE_1 is first part of the block header nonce.
 
-By protocol, Zcash's nonce is 32 bytes long. The miner will pick NONCE_2 such that len(NONCE_2) = 32 - len(NONCE_1). Please note that Stratum use hex encoding, so you have to convert NONCE_1 from hex to binary before.
+MINER_USER_AGENT is free-form string specifying type of mining software and its version. Recommended syntax is "poclbm-zcash/1.0".
+
+HOST is full connection string used by miner. For example "stratum+tcp://zcash.slushpool.com:3333".
 
 SESSION_ID in request may be NULL indicating that miner wants to start new session.
 
 SESSION_ID in response may be NULL indicating that pool does not support session resuming.
+
+NONCE_1 is first part of the block header nonce.
+
+By protocol, Zcash's nonce is 32 bytes long. The miner will pick NONCE_2 such that len(NONCE_2) = 32 - len(NONCE_1). Please note that Stratum use hex encoding, so you have to convert NONCE_1 from hex to binary before.
 
 
 **mining.authorize()**
@@ -19,6 +24,7 @@ SESSION_ID in response may be NULL indicating that pool does not support session
 {"id": 2, "method": "mining.authorize", "params": ["WORKER_NAME", "WORKER_PASSWORD"]}\n
 {"id": 2, "result": true, "error": null}\n
 ```
+
 **mining.set_target()**
 
 ```{"id": null, "method": "mining.set_target", "params": ["TARGET"]}\n```
