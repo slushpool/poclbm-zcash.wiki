@@ -1,15 +1,15 @@
 **mining.subscribe()**
 
 ```
-{"id": 1, "method": "mining.subscribe", "params": ["MINER_USER_AGENT", "CONNECT_HOST", CONNECT_PORT, "SESSION_ID"]}\n
+{"id": 1, "method": "mining.subscribe", "params": ["CONNECT_HOST", CONNECT_PORT, "MINER_USER_AGENT", "SESSION_ID"]}\n
 {"id": 1, "result": ["NONCE_1", "SESSION_ID"], "error": null}\n
 ```
-
-MINER_USER_AGENT is free-form string specifying type of mining software and its version. Recommended syntax is "poclbm-zcash/1.0".
 
 CONNECT_HOST is host string used by miner. For example "zcash.slushpool.com".
 
 CONNECT_PORT is port used by miner (integer). For example 3337.
+
+MINER_USER_AGENT is free-form string specifying type of mining software and its version. Recommended syntax is "poclbm-zcash/1.0".
 
 SESSION_ID in request may be NULL indicating that miner wants to start new session.
 
