@@ -25,9 +25,9 @@ By protocol, Zcash's nonce is 32 bytes long. The miner will pick NONCE_2 such th
 {"id": 2, "result": true, "error": null}\n
 ```
 
-**mining.set_target()**
+**mining.set_difficulty()**
 
-```{"id": null, "method": "mining.set_target", "params": ["TARGET"]}\n```
+```{"id": null, "method": "mining.set_difficulty", "params": ["DIFFICULTY"]}\n```
 
 **mining.notify()**
 
@@ -54,6 +54,6 @@ NONCE_2 is the second part of the block header nonce.
 
 If client.reconnect is sent without parameters, the miner is to assume it's to reconnect to the same port and URL.
 
-**mining.suggest_target()** (client-to-server, optional)
+**mining.suggest_difficulty()** (client-to-server, optional)
 
-```{"id": 3, "method": "mining.suggest_target", "params": ["TARGET"]}\n```
+```{"id": 3, "method": "mining.suggest_difficulty", "params": ["DIFFICULTY"]}\n```
