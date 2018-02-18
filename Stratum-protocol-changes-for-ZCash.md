@@ -2,7 +2,7 @@
 
 ```
 {"id": 1, "method": "mining.subscribe", "params": ["CONNECT_HOST", CONNECT_PORT, "MINER_USER_AGENT", "SESSION_ID"]}\n
-{"id": 1, "result": ["NONCE_1", "SESSION_ID"], "error": null}\n
+{"id": 1, "result": ["SESSION_ID", "NONCE_1"], "error": null}\n
 ```
 
 CONNECT_HOST is host string used by miner. For example "zcash.slushpool.com".
